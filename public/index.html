@@ -48,29 +48,40 @@
 
       <div class="source-strip" id="source-strip">
         <div class="source-tabs" role="group" aria-label="Nguồn quảng cáo">
-          <button type="button" data-source="demo" class="source selected" aria-pressed="true"><span data-icon="grid"></span> Khám phá mẫu</button>
-          <button type="button" data-source="meta" class="source" aria-pressed="false"><span data-icon="globe"></span> Dữ liệu Meta</button>
+          <button type="button" data-source="meta" class="source selected" aria-pressed="true"><span data-icon="globe"></span> Thư viện Meta</button>
+          <button type="button" data-source="demo" class="source" aria-pressed="false"><span data-icon="grid"></span> Khám phá mẫu</button>
         </div>
         <a class="meta-link" id="meta-search" target="_blank" rel="noopener noreferrer">Mở tìm kiếm trên Meta <span data-icon="arrow"></span></a>
       </div>
 
+      <section class="collection-panel" id="collection-panel" aria-label="Lọc bộ sưu tập" hidden>
+        <label class="search-input"><span data-icon="search"></span><input id="saved-query" type="search" placeholder="Tìm trong bộ sưu tập..." aria-label="Tìm trong bộ sưu tập" maxlength="200"></label>
+        <label class="filter"><span data-icon="layers"></span><select id="saved-tag" aria-label="Nhãn"></select><span data-icon="chevron"></span></label>
+        <button type="button" class="button secondary" id="export-csv"><span data-icon="download"></span> Xuất CSV</button>
+      </section>
+
       <section id="results" aria-labelledby="results-heading">
-        <div class="results-bar"><div><div class="results-title"><h2 id="results-heading">Quảng cáo mẫu</h2><span class="result-count" id="result-count" aria-live="polite"></span></div><p id="results-note">Dữ liệu minh họa để trải nghiệm tìm kiếm và lưu quảng cáo.</p></div><label class="sort"><span data-icon="sort"></span><select id="sort" aria-label="Sắp xếp"><option value="new">Mới nhất</option><option value="old">Cũ nhất</option><option value="brand">Tên thương hiệu</option></select><span data-icon="chevron"></span></label></div>
+        <div class="results-bar"><div><div class="results-title"><h2 id="results-heading">Tra cứu trên Meta</h2><span class="result-count" id="result-count" aria-live="polite"></span></div><p id="results-note"></p></div><label class="sort" id="sort-control"><span data-icon="sort"></span><select id="sort" aria-label="Sắp xếp"><option value="new">Mới nhất</option><option value="old">Cũ nhất</option><option value="brand">Tên thương hiệu</option></select><span data-icon="chevron"></span></label></div>
         <div class="grid" id="ad-grid"></div>
         <button type="button" class="button secondary more" id="load-more" hidden>Tải thêm quảng cáo</button>
       </section>
     </div>
   </main>
 
-  <dialog id="details"><div id="details-content"></div></dialog>
-  <dialog id="import-dialog">
+  <dialog id="details" aria-labelledby="details-title"><div id="details-content"></div></dialog>
+  <dialog id="import-dialog" aria-labelledby="import-title">
     <form id="import-form" class="dialog-content">
       <button type="button" class="close icon-button" data-close aria-label="Đóng" data-icon="close"></button>
       <span class="dialog-icon" data-icon="bookmark"></span>
-      <h2>Lưu quảng cáo Meta</h2>
-      <p>Dán liên kết trực tiếp đến quảng cáo trên Thư viện Meta để lưu vào bộ sưu tập.</p>
-      <label>Liên kết quảng cáo<input type="url" id="ad-url" required placeholder="https://www.facebook.com/ads/library/?id=…" maxlength="1000"></label>
-      <label>Tên thương hiệu <small>(tùy chọn)</small><input type="text" id="ad-brand" placeholder="Tên trang Facebook" maxlength="100"></label>
+      <h2 id="import-title">Lưu quảng cáo Meta</h2>
+      <p id="import-copy">Dán liên kết hoặc nhập ID thư viện trên thẻ quảng cáo Meta.</p>
+      <label id="ad-url-label">Liên kết hoặc ID thư viện<input type="text" id="ad-url" placeholder="facebook.com/ads/library/?id=… hoặc 123…" maxlength="1000" autocapitalize="off" spellcheck="false"></label>
+      <div class="form-row">
+        <label>Tên thương hiệu<input type="text" id="ad-brand" placeholder="Tên trang Facebook" maxlength="100"></label>
+        <label>Tiêu đề<input type="text" id="ad-title" placeholder="Tên để dễ tìm lại" maxlength="160"></label>
+      </div>
+      <label>Nhãn<input type="text" id="ad-tags" placeholder="Ví dụ: mỹ phẩm, video, đối thủ" maxlength="150"></label>
+      <label>Ghi chú<textarea id="ad-notes" rows="3" placeholder="Chi tiết bạn muốn ghi nhớ" maxlength="1500"></textarea></label>
       <p class="form-error" id="import-error" role="alert" hidden></p>
       <button class="button primary" type="submit"><span data-icon="bookmark"></span> Lưu quảng cáo</button>
     </form>

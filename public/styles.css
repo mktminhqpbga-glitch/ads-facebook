@@ -13,10 +13,10 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
-button, input, select { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button, select { cursor: pointer; }
 button, a, select, input { -webkit-tap-highlight-color: transparent; }
-button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #65953a; outline-offset: 3px; }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #65953a; outline-offset: 3px; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; }
 [hidden] { display: none !important; }
@@ -47,6 +47,7 @@ main { margin-left: 236px; }
 .breadcrumbs strong { color: var(--ink); font-weight: 600; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 8px; min-height: 39px; padding: 0 13px; font-size: 12px; font-weight: 700; white-space: nowrap; }
 .button svg { width: 16px; height: 16px; }
+.button:disabled { opacity: .5; cursor: default; }
 .secondary { background: #fff; border-color: var(--line); }
 .secondary:hover { background: #f0f4eb; }
 .primary { background: var(--accent); border-color: #b6d87a; color: #25351c; }
@@ -82,6 +83,7 @@ select { appearance: none; border: 0; background: transparent; color: inherit; p
 .results-title { display: flex; align-items: center; gap: 9px; }
 h2 { font: 800 22px/1.2 'Manrope', 'Be Vietnam Pro', sans-serif; letter-spacing: -.035em; margin: 0; }
 .results-bar p { font-size: 11px; line-height: 1.55; color: var(--muted); margin: 5px 0 0; }
+.results-bar p:empty { display: none; }
 .result-count { border-radius: 5px; padding: 3px 6px; background: #e8eedf; color: #4c6441; font-size: 10px; font-weight: 700; white-space: nowrap; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .card { border-radius: 12px; border: 1px solid var(--line); background: #fff; overflow: hidden; box-shadow: 0 2px 8px #26331c05; display: flex; flex-direction: column; min-width: 0; }
@@ -112,6 +114,18 @@ h2 { font: 800 22px/1.2 'Manrope', 'Be Vietnam Pro', sans-serif; letter-spacing:
 .detail-button { display: inline-flex; gap: 4px; align-items: center; border: 0; background: transparent; color: #385a30; font-size: 10px; font-weight: 700; padding: 5px 0 5px 4px; }
 .detail-button:hover { text-decoration: underline; }
 .detail-button svg { width: 13px; height: 13px; }
+.card-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 7px; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+.tag { padding: 3px 6px; border-radius: 5px; background: #edf2e7; color: #425c39; max-width: 100%; overflow-wrap: anywhere; font-size: 10px; }
+.collection-panel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 23px; }
+.collection-panel .search-input { min-width: min(190px, 100%); }
+.collection-panel .filter { max-width: 180px; }
+.collection-panel select { text-overflow: ellipsis; }
+.workflow { grid-column: 1 / -1; padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.workflow h3 { margin: 0 0 5px; font-size: 17px; }
+.workflow p, .workflow ol { font-size: 12px; line-height: 1.75; color: var(--muted); }
+.workflow p { margin: 0; }
+.workflow ol { margin: 14px 0 0; padding-left: 19px; }
 .empty { grid-column: 1 / -1; text-align: center; border: 1px dashed #ccd7c4; border-radius: 12px; padding: 42px 16px; color: var(--muted); background: #fbfcf8; }
 .empty h3 { color: var(--ink); margin: 12px 0 6px; }
 .empty p { line-height: 1.7; margin: 0 auto 16px; max-width: 480px; font-size: 12px; }
@@ -126,7 +140,11 @@ dialog::backdrop { background: #17201888; }
 .dialog-content h2 { overflow-wrap: anywhere; padding-right: 23px; }
 .dialog-content label { display: grid; gap: 7px; margin: 13px 0; font-size: 12px; font-weight: 600; }
 .dialog-content label small { display: contents; color: var(--muted); }
-.dialog-content label input { border: 1px solid var(--line); border-radius: 8px; padding: 10px; width: 100%; background: #fafbf8; }
+.dialog-content label input, .dialog-content textarea { border: 1px solid var(--line); border-radius: 8px; padding: 10px; width: 100%; background: #fafbf8; }
+.dialog-content textarea { resize: vertical; }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.form-row label { margin: 0; }
+.saved-notes { white-space: pre-wrap; }
 .dialog-content img { width: 100%; max-height: 245px; object-fit: cover; border-radius: 8px; margin-top: 8px; }
 .dialog-content dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: baseline; font-size: 12px; }
 .dialog-content dd { margin: 0; }
