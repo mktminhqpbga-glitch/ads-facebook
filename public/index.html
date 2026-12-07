@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171a17">
+  <title>Adscope — Thư viện quảng cáo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo"><span class="brand-mark" data-icon="radar"></span><div>adscope<span class="logo-dot">.</span><small>META AD RESEARCH</small></div></div>
+    <div class="sidebar-label">KHÔNG GIAN LÀM VIỆC</div>
+    <nav aria-label="Điều hướng">
+      <button class="nav-button selected" data-view="explore"><span data-icon="compass"></span> Khám phá</button>
+      <button class="nav-button" data-view="saved"><span data-icon="bookmark"></span> Đã lưu <span class="nav-count" id="saved-count">0</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <a class="meta-nav" href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener noreferrer"><span data-icon="external"></span> Thư viện quảng cáo Meta</a>
+      <div class="workspace"><span class="workspace-icon" data-icon="layers"></span><div>Không gian cá nhân<small>Lưu trên trình duyệt</small></div></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumbs"><span>Adscope</span><span data-icon="chevron-right"></span><strong id="crumb">Khám phá</strong></div><button type="button" class="button secondary import-button" id="open-import"><span data-icon="plus"></span> Thêm liên kết</button></header>
+    <div class="content">
+      <section class="intro">
+        <div class="eyebrow"><span></span> THƯ VIỆN QUẢNG CÁO</div>
+        <h1 id="heading">Khám phá quảng cáo<span>.</span></h1>
+        <p id="intro-copy">Tìm ý tưởng sáng tạo và theo dõi quảng cáo trên Facebook và Instagram.</p>
+      </section>
+
+      <section class="search-panel" id="search-panel" aria-label="Tìm kiếm quảng cáo">
+        <form id="search-form">
+          <div class="search-row">
+            <label class="search-input"><span data-icon="search"></span><input id="query" type="search" placeholder="Nhập từ khóa hoặc tên thương hiệu..." maxlength="200" aria-label="Từ khóa hoặc tên thương hiệu"></label>
+            <button class="button primary" id="submit-search" type="submit"><span data-icon="search"></span><span id="search-label">Tìm kiếm</span></button>
+          </div>
+          <div class="filter-row">
+            <label class="filter"><span data-icon="globe"></span><select id="country" aria-label="Quốc gia"></select><span data-icon="chevron"></span></label>
+            <label class="filter"><span data-icon="layers"></span><select id="platform" aria-label="Nền tảng"><option value="">Nền tảng</option><option value="FACEBOOK">Facebook</option><option value="INSTAGRAM">Instagram</option></select><span data-icon="chevron"></span></label>
+            <label class="filter"><span data-icon="media"></span><select id="media" aria-label="Định dạng"><option value="ALL">Định dạng</option><option value="IMAGE">Hình ảnh</option><option value="VIDEO">Video</option></select><span data-icon="chevron"></span></label>
+            <label class="filter"><span data-icon="activity"></span><select id="status" aria-label="Trạng thái"><option value="ALL">Trạng thái</option><option value="ACTIVE">Đang chạy</option><option value="INACTIVE">Đã dừng</option></select><span data-icon="chevron"></span></label>
+            <button class="reset" type="button" id="reset-filters"><span data-icon="reset"></span> Đặt lại</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="source-strip" id="source-strip">
+        <div class="source-tabs" role="group" aria-label="Nguồn quảng cáo">
+          <button type="button" data-source="demo" class="source selected" aria-pressed="true"><span data-icon="grid"></span> Khám phá mẫu</button>
+          <button type="button" data-source="meta" class="source" aria-pressed="false"><span data-icon="globe"></span> Dữ liệu Meta</button>
+        </div>
+        <a class="meta-link" id="meta-search" target="_blank" rel="noopener noreferrer">Mở tìm kiếm trên Meta <span data-icon="arrow"></span></a>
+      </div>
+
+      <section id="results" aria-labelledby="results-heading">
+        <div class="results-bar"><div><div class="results-title"><h2 id="results-heading">Quảng cáo mẫu</h2><span class="result-count" id="result-count" aria-live="polite"></span></div><p id="results-note">Dữ liệu minh họa để trải nghiệm tìm kiếm và lưu quảng cáo.</p></div><label class="sort"><span data-icon="sort"></span><select id="sort" aria-label="Sắp xếp"><option value="new">Mới nhất</option><option value="old">Cũ nhất</option><option value="brand">Tên thương hiệu</option></select><span data-icon="chevron"></span></label></div>
+        <div class="grid" id="ad-grid"></div>
+        <button type="button" class="button secondary more" id="load-more" hidden>Tải thêm quảng cáo</button>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="details"><div id="details-content"></div></dialog>
+  <dialog id="import-dialog">
+    <form id="import-form" class="dialog-content">
+      <button type="button" class="close icon-button" data-close aria-label="Đóng" data-icon="close"></button>
+      <span class="dialog-icon" data-icon="bookmark"></span>
+      <h2>Lưu quảng cáo Meta</h2>
+      <p>Dán liên kết trực tiếp đến quảng cáo trên Thư viện Meta để lưu vào bộ sưu tập.</p>
+      <label>Liên kết quảng cáo<input type="url" id="ad-url" required placeholder="https://www.facebook.com/ads/library/?id=…" maxlength="1000"></label>
+      <label>Tên thương hiệu <small>(tùy chọn)</small><input type="text" id="ad-brand" placeholder="Tên trang Facebook" maxlength="100"></label>
+      <p class="form-error" id="import-error" role="alert" hidden></p>
+      <button class="button primary" type="submit"><span data-icon="bookmark"></span> Lưu quảng cáo</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
